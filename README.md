@@ -33,11 +33,8 @@ The main file is `thesis.tex`, from which a number of other files are
 included. Take a look at the comments in the LaTeX sources for some
 more specific pointers.
 
-To compile, simply run `thesis.tex` through your LaTeX executable of
-choice. I've tested with `latex`+`dvipdf` on Linux, but `pdflatex` and
-others should work equally well. An optional, simple makefile to
-automate some of the steps is also included (adapted from Trevor,
-customize to suit your needs).
+To compile, use `LuaLaTex` and LaTeX version larger than 2025-11-01.
+This template is tested on Overleaf.
 
 #### Disclaimer
 

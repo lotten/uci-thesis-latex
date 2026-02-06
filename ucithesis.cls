@@ -55,10 +55,10 @@
 
 \newcommand{\thesistitlepage}
 {
-	\vspace*{0.5in}
 	\thispagestyle{empty}
 	\singlespacing
 	\begin{center}
+        \vspace*{0.5in}
 		UNIVERSITY OF CALIFORNIA, \\
 		IRVINE \\
 		\vspace{0.4in}
@@ -94,7 +94,7 @@
 {
 	\thispagestyle{empty}
 	\rule{0in}{0in}
-	\protect\vfill
+    \vfill
 	\begin{center}
 		\Copyrightdeclaration
 	\end{center}
@@ -105,7 +105,7 @@
 {
 	\thispagestyle{empty}
 	\rule{0in}{0in}
-	\protect\vfill
+	\vfill
 	\begin{center}
 		\Prepublishedcopyrightdeclaration
 	\end{center}
@@ -192,67 +192,88 @@
 	\clearpage
 }
 
-\renewcommand{\contentsname}{\protect\centering\protect\Large TABLE OF CONTENTS}
-\renewcommand{\listfigurename}{\protect\centering\protect\Large LIST OF FIGURES}
-\renewcommand{\listtablename}{\protect\centering\protect\Large LIST OF TABLES}
+\renewcommand{\contentsname}{\Large\hfil TABLE OF CONTENTS\hfil}
+\renewcommand{\listfigurename}{\Large\hfil LIST OF FIGURES\hfil}
+\renewcommand{\listtablename}{\Large\hfil LIST OF TABLES\hfil}
 
 % Add "Page" as column title to Table of Contents, List of Figures,
 % List of Tables, and List of Algorithms
-\addtocontents{toc}{{\protect\flushright Page\par}}
-\addtocontents{lof}{{\protect\flushright Page\par}}
-\addtocontents{lot}{{\protect\flushright Page\par}}
-\addtocontents{loa}{{\protect\flushright Page\par}}
+% \addtocontents{toc}{{\protect\flushright Page\par}}
+% \addtocontents{lof}{{\protect\flushright Page\par}}
+% \addtocontents{lot}{{\protect\flushright Page\par}}
+% \addtocontents{loa}{{\protect\flushright Page\par}}
 
 \newcommand{\preliminarypages}
 {
 	\pagenumbering{gobble}% Remove page numbers (and reset to 1), see http://tex.stackexchange.com/questions/54333/no-page-numbering
 	\clearpage
+
 	\thispagestyle{empty}
 	\thesistitlepage
 	\clearpage
-	\pagenumbering{roman}
-        \ifx\Prepublishedcopyrightdeclaration\undefined
-	  \copyrightpage
+
+    \pagenumbering{roman}
+    \ifx\Prepublishedcopyrightdeclaration\undefined
+	   \copyrightpage
 	\else
-	  \prepublishedcopyrightpage
-        \fi
+	   \prepublishedcopyrightpage
+    \fi
+    
 	\setcounter{page}{2}
+    \pdfbookmark[0]{DEDICATION}{DEDICATION}
 	%\signaturepage  %% not for electronic submission
-        \ifx\Dedications\undefined
+    \ifx\Dedications\undefined
 	\else
-	  \dedicationpage
+	   \dedicationpage
 	\fi
-	\tableofcontents
+
+    {
+    % Workaround that make chapter and section number as plain text
+    % or it will be converted to a list.
+    \makeatletter
+    \renewcommand{\numberline}[1]{##1\hspace{1em}} % Redefine to just be text    
+
+    % \MakeLinkTarget[section]{}
+    \pdfbookmark[0]{TABLE OF CONTENTS}{TABLE OF CONTENTS}
+    % \tableofcontents
+    \tableofcontents
 	\clearpage
-	\phantomsection
+
+    \MakeLinkTarget[section]{}
 	\addcontentsline{toc}{chapter}{LIST OF FIGURES}
 	\listoffigures
 	\clearpage
-	\phantomsection
+
+	\MakeLinkTarget[section]{}
 	\addcontentsline{toc}{chapter}{LIST OF TABLES}
 	\listoftables
 	\ifx\listalgorithmname\undefined  % for algorithm package
 	\else
 	  \clearpage
-	  \phantomsection
+    \MakeLinkTarget[section]{}
 	  \addcontentsline{toc}{chapter}{LIST OF ALGORITHMS}
 	  \renewcommand{\listalgorithmname}{\protect\centering\protect\Large LIST OF ALGORITHMS}
 	  \listofalgorithms
 	\fi
 	\clearpage
-	\phantomsection
+
+    \makeatother
+    }
+
+	\MakeLinkTarget[section]{}
 	\addcontentsline{toc}{chapter}{ACKNOWLEDGMENTS}
 	\acknowledgmentspage
 	\clearpage
+
 	\ifx\Curriculumvitae\undefined
 	\else
-	  \phantomsection
+	  \MakeLinkTarget[section]{}
 	  \addcontentsline{toc}{chapter}{VITA}
 	  \curriculumvitaepage
 	  \clearpage
 	\fi
-	\phantomsection
-	\addcontentsline{toc}{chapter}{ABSTRACT OF THE \uppercase{\Documenttitle}}
+	\MakeLinkTarget[section]{}
+	\addcontentsline{toc}{chapter}{ABSTRACT OF THE \MakeUppercase{\Documenttitle}}
 	\abstractpage
 	\clearpage
 	\setcounter{page}{1}
@@ -281,6 +302,7 @@
     \immediate\write\@auxout{\string\bibdata{#1}}%
   \fi
   % Make sure the table of contents has an entry for the bibliography
+  \MakeLinkTarget[section]{}
   \addcontentsline{toc}{chapter}{Bibliography}
   \begin{singlespacing}
   \@input@{\jobname.bbl}
