@@ -9,8 +9,20 @@
 % Notes: Add short title to figures, sections, via square brackets,
 % e.g. \section[short]{long}.
 %
+
+% Use DocumentMetadata to set PDF metadata and tagging options.
+% Use LuaLaTeX to compile this document, as pdfLaTex does not support PDF 2.0 or tagging.
+\DocumentMetadata{
+  lang          = en-US,
+  pdfversion    = 2.0,
+  pdfstandard   = UA-2,
+  tagging       = on,
+  tagging-setup = {math/setup=mathml-SE}
+}
 \documentclass[12pt,fleqn]{ucithesis}
 
+% Check https://latex3.github.io/tagging-project/tagging-status/ for
+% accessibility support in various packages.
 % A few common packages
 \usepackage{amsmath}
 \usepackage{amsthm}
@@ -18,11 +30,11 @@
 \usepackage{graphicx}
 \usepackage{natbib}
 \usepackage{relsize}
-\usepackage[titletoc]{appendix}
+\usepackage{appendix}
 
-% Some other useful packages
-\usepackage{caption}
-\usepackage{subcaption}  % \begin{subfigure}...\end{subfigure} within figure
+% Some other useful packages (uncomment as incompatibilities)
+% \usepackage{caption}
+% \usepackage{subcaption}  % \begin{subfigure}...\end{subfigure} within figure
 \usepackage{multirow}
 \usepackage{tabularx}
 
@@ -33,11 +45,13 @@
 % If you are unable to embed fonts such as 'Zapf Dingbats' or 
 % 'Symbol', try using raster images (.jpg or .png) instead of vector 
 %images (.pdf or .eps).
-% \usepackage[T1]{fontenc} 
+% LuaLaTeX use different packages
+\usepackage{fontspec}
 
 % plainpages=false fixes the "duplicate ignored" error with page counters
 % Set pdfborder to 0 0 0 to disable colored borders around PDF hyperlinks
-\usepackage[plainpages=false,pdfborder={0 0 0}]{hyperref}
+\usepackage[plainpages=false,pdfborder={0 0 0},linktoc=all]{hyperref}
+\usepackage{bookmark}  % Fixes PDF bookmarks with hyperref
 
 % Uncomment the following line to use the algorithm package,
 % which provides an algorithm environment similar to figure and table
@@ -112,9 +126,10 @@
 % The Thesis Manual says not to include appendix figures and tables in
 % the List of Figures and Tables, respectively, so these commands from
 % the caption package turn it off from this point onwards. If needed,
-% it can be re-enabled later (using list=yes argument).
-\captionsetup[figure]{list=no}
-\captionsetup[table]{list=no}
+% it can be re-enabled later.
+%\let\oldaddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{}
+% \let\addcontentsline\oldaddcontentsline
 
 % If you have an appendix, it should come after the references.
 \begin{appendices}
